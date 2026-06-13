@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — HouseConnect NG</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 4rem 5%; align-items: start; }
+  .contact-info-block { background: var(--charcoal); border-radius: var(--radius-lg); padding: 2.5rem; }
+  .contact-info-block .section-eyebrow { color: var(--gold); }
+  .contact-info-block h2 { color: var(--white); }
+  .contact-info-block p { color: rgba(255,255,255,.55); font-size: .9rem; line-height: 1.7; margin: .75rem 0 2rem; }
+  .ci-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ci-item:last-of-type { border-bottom: none; }
+  .ci-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(245,130,58,.15); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--orange); }
+  .ci-label { font-size: .7rem; font-weight: 600; color: rgba(255,255,255,.35); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .25rem; }
+  .ci-val { font-size: .9rem; color: rgba(255,255,255,.8); }
+  .ci-val a { color: var(--orange-mid); text-decoration: none; }
+  .ci-val a:hover { color: var(--orange); }
+
+  .wa-cta { margin-top: 2rem; display: flex; align-items: center; gap: .85rem; background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.25); border-radius: 10px; padding: 1rem 1.25rem; text-decoration: none; transition: background var(--transition); }
+  .wa-cta:hover { background: rgba(37,211,102,.2); }
+  .wa-cta .wa-icon { width: 40px; height: 40px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .wa-cta .wa-text { color: rgba(255,255,255,.85); font-size: .85rem; font-weight: 500; }
+  .wa-cta .wa-sub { font-size: .75rem; color: rgba(255,255,255,.4); margin-top: .1rem; }
+
+  .contact-form-card { background: var(--white); border: 1px solid var(--warm-gray); border-radius: var(--radius-lg); padding: 2.5rem; }
+  .contact-form-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; color: var(--charcoal); margin-bottom: .4rem; }
+  .contact-form-card p { font-size: .85rem; color: var(--stone-lt); margin-bottom: 1.75rem; }
+
+  .submit-btn { width: 100%; background: var(--orange); color: #fff; border: none; border-radius: var(--radius-sm); padding: .95rem; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background var(--transition); font-family: 'Inter', sans-serif; letter-spacing: .02em; }
+  .submit-btn:hover { background: var(--orange-dk); }
+  .submit-btn:disabled { opacity: .65; cursor: not-allowed; }
+
+  .success-msg { display: none; text-align: center; padding: 2.5rem 1rem; }
+  .success-msg .check { width: 64px; height: 64px; background: var(--green-lt); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; color: var(--green); font-size: 1.8rem; }
+  .success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--charcoal); margin-bottom: .5rem; }
+  .success-msg p { font-size: .875rem; color: var(--stone-lt); max-width: 320px; margin: 0 auto 1.5rem; }
+
+  .map-section { padding: 0 5% 5rem; }
+  .map-section h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--charcoal); margin-bottom: 1rem; }
+
+  @media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; gap: 2rem; } }
+</style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="section-eyebrow">Reach Us</div>
+  <h1>Contact Us</h1>
+  <p>We respond within 24 hours — or instantly on WhatsApp</p>
+</div>
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
+
+<div class="contact-layout">
+
+  <!-- LEFT: Contact Info -->
+  <div class="contact-info-block">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title" style="color:#fff">We'd Love to Hear From You</h2>
+    <p>Whether you want to buy, rent, list a property, or just have a question — our team is ready to help. Fill the form or reach us directly below.</p>
+
+    <div class="ci-item">
+      <div class="ci-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.53 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.44 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.1a16 16 0 006 6l.61-.61a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.92z"/></svg>
+      </div>
+      <div>
+        <div class="ci-label">Phone / WhatsApp</div>
+        <div class="ci-val"><a href="tel:07030311249">07030311249</a></div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.15rem">Available Mon–Sat, 8am–8pm</div>
+      </div>
+    </div>
+
+    <div class="ci-item">
+      <div class="ci-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div>
+        <div class="ci-label">Email</div>
+        <div class="ci-val"><a href="mailto:ikusikafaith6@gmail.com">ikusikafaith6@gmail.com</a></div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.15rem">We reply within 24 hours</div>
+      </div>
+    </div>
+
+    <div class="ci-item">
+      <div class="ci-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <div class="ci-label">Office</div>
+        <div class="ci-val">Lagos, Ondo and <abbr>Abuja</abbr> Nigeria</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.15rem">Field agents visit properties nationwide</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/2347030311249?text=Hello!%20I%20found%20HouseConnect%20NG%20and%20I%20have%20a%20property%20enquiry." target="_blank" class="wa-cta">
+      <div class="wa-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.124 1.527 5.856L0 24l6.293-1.503A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.371l-.36-.214-3.733.891.942-3.638-.234-.374A9.77 9.77 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      </div>
+      <div>
+        <div class="wa-text">Chat on WhatsApp Instantly</div>
+        <div class="wa-sub">07030311249 — tap to open WhatsApp</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- RIGHT: Contact Form -->
+  <div class="contact-form-card">
+    <div id="formArea">
+      <h3>Send Us a Message</h3>
+      <p>Fill this form and your message goes directly to our inbox. We'll call or WhatsApp you back.</p>
+
+      <form id="contactForm" onsubmit="submitContactForm(event)" novalidate>
+        <!-- Formspree hidden fields -->
+         
+     <form
+     action="https://formspree.io/f/xkoapwzg"
+     method="POST"
+>
+        <input type="hidden" name="_subject" value="New Contact Message — HouseConnect NG">
+        <input type="text" name="_gotcha" style="display:none">
+
+        <div class="form-row2">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" placeholder="080XXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>What are you looking for?</label>
+          <select name="intent">
+            <option value="">Select one…</option>
+            <option>I want to buy a property</option>
+            <option>I want to rent a property</option>
+            <option>I want to list my property</option>
+            <option>I want to schedule a viewing</option>
+            <option>I have a general enquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Property Type of Interest</label>
+          <select name="property_type">
+            <option value="">Any type…</option>
+            <option>Duplex</option>
+            <option>Mansion</option>
+            <option>Bungalow</option>
+            <option>Flat</option>
+            <option>Terrace House</option>
+            <option>Self-Contain</option>
+            <option>Room & Parlour</option>
+            <option>Student Hostel</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea name="message" rows="4" placeholder="Tell us your budget, preferred location, timeline, or any questions…" required></textarea>
+        </div>
+
+        <div id="formError" style="display:none;background:var(--red-lt);color:var(--red);padding:.75rem 1rem;border-radius:8px;font-size:.85rem;margin-bottom:1rem;border:1px solid rgba(192,57,43,.2)"></div>
+
+        <button type="submit" class="submit-btn" id="contactSubmitBtn">
+          Send Message →
+        </button>
+        <p style="text-align:center;font-size:.75rem;color:var(--stone-lt);margin-top:.75rem">
+          Your message is sent securely to <strong>ikusikafaith6@gmail.com</strong>
+        </p>
+      </form>
+    </div>
+
+    <!-- Success State -->
+    <div class="success-msg" id="successMsg">
+      <div class="check">✓</div>
+      <h3>Message Sent!</h3>
+      <p>Thank you for reaching out. We've received your message and will contact you within 24 hours.</p>
+      <a href="https://wa.me/2347030311249" target="_blank" class="btn btn-primary">
+        Also chat on WhatsApp →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <h3>Our Coverage Area</h3>
+  <div class="map-embed" style="height:400px">
+    <iframe src="https://maps.google.com/maps?q=Ondo+okitipupa+lagos+Nigeria&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section section-cream" style="padding-top:3rem">
+  <div class="fade-in" style="max-width:700px;margin:0 auto">
+    <div class="section-eyebrow" style="text-align:center">Quick Answers</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:2rem">Frequently Asked Questions</h2>
+
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<script src="main.js"></script>
+<script>
+  /* ── CONTACT FORM via Formspree ── */
+  async function submitContactForm(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('contactSubmitBtn');
+    const errDiv = document.getElementById('formError');
+    errDiv.style.display = 'none';
+
+    // Validate
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(f => { if (!f.value.trim()) { f.style.borderColor='var(--red)'; valid=false; } else { f.style.borderColor=''; } });
+    if (!valid) { errDiv.textContent='Please fill in all required fields.'; errDiv.style.display='block'; return; }
+
+    btn.textContent = 'Sending…'; btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch('https://formspree.io/f/xkoapwzg', {
+        method: 'POST', body: data, headers: { Accept: 'application/json' }
+      });
+      if (res.ok) {
+        document.getElementById('formArea').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        const json = await res.json();
+        throw new Error(json.error || 'Submission failed');
+      }
+    } catch (err) {
+      errDiv.textContent = 'Oops — something went wrong. Please try WhatsApp instead: 07030311249';
+      errDiv.style.display = 'block';
+      btn.textContent = 'Send Message →'; btn.disabled = false;
+    }
+  }
+
+  /* ── FAQ ── */
+  const faqs = [
+    { q: 'How do I make an enquiry about a property?', a: 'Click the "Make Enquiry" or "Contact Agent" button on any property card or detail page. A form will open — fill in your name, phone, email, and message. Your enquiry is sent directly to our team\'s email and WhatsApp.' },
+    { q: 'Are the property listings verified?', a: 'Yes. Our agents personally inspect every property before listing. We verify ownership documents, take real photos, and confirm all stated details before publishing.' },
+    { q: 'How quickly will I get a response?', a: 'We aim to respond to all enquiries within 24 hours. For faster responses, use the WhatsApp button — we typically reply within a few hours during business hours.' },
+    { q: 'Do you charge any fees to browse or enquire?', a: 'No. Browsing properties and making enquiries on HouseConnect NG is completely free. Fees only apply if you proceed to a transaction, and these will be clearly stated upfront.' },
+    { q: 'Can I list my property on HouseConnect NG?', a: 'Absolutely! Contact us via the form above or on WhatsApp (07030311249) and one of our agents will arrange an inspection and get your property listed.' },
+    { q: 'Do you cover cities outside Lagos?', a: 'Yes. We currently cover Lagos, Abuja, Port Harcourt, Ibadan, Enugu, and several other cities. We\'re expanding rapidly — contact us to check availability in your area.' },
+  ];
+
+  document.getElementById('faqList').innerHTML = faqs.map((f, i) => `
+    <div class="fade-in" style="border:1px solid var(--warm-gray);border-radius:10px;margin-bottom:.75rem;overflow:hidden;background:var(--white)">
+      <button onclick="toggleFaq(${i})" id="faqBtn${i}" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.3rem;background:none;border:none;cursor:pointer;text-align:left;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;color:var(--charcoal)">
+        ${f.q} <span id="faqArrow${i}" style="font-size:1.1rem;color:var(--orange);flex-shrink:0;margin-left:.5rem;transition:.2s">+</span>
+      </button>
+      <div id="faqBody${i}" style="max-height:0;overflow:hidden;transition:max-height .3s ease">
+        <div style="padding:0 1.3rem 1.1rem;font-size:.875rem;color:var(--stone-lt);line-height:1.7">${f.a}</div>
+      </div>
+    </div>`).join('');
+
+  let openFaq = null;
+  function toggleFaq(i) {
+    const body = document.getElementById('faqBody' + i);
+    const arrow = document.getElementById('faqArrow' + i);
+    if (openFaq !== null && openFaq !== i) {
+      document.getElementById('faqBody' + openFaq).style.maxHeight = '0';
+      document.getElementById('faqArrow' + openFaq).textContent = '+';
+    }
+    if (openFaq === i) {
+      body.style.maxHeight = '0'; arrow.textContent = '+'; openFaq = null;
+    } else {
+      body.style.maxHeight = body.scrollHeight + 'px'; arrow.textContent = '−'; openFaq = i;
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HouseConnect NG — Find Your Home in Nigeria</title>
+<meta name="description" content="Browse duplexes, bungalows, flats, self-contains, mansions and more across Lagos, Abuja and beyond. Nigeria's trusted real estate platform.">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ─── HOME HERO ──── */
+  .home-hero {
+    padding-top: 68px; min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  }
+  .home-hero-left { padding: 6rem 5% 4rem; }
+  .home-hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--orange-lt); color: var(--orange-dk);
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    padding: .35rem 1rem; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .home-hero h1 { font-size: clamp(2.8rem, 5vw, 4.2rem); margin-bottom: 1.25rem; color: var(--charcoal); }
+  .home-hero h1 em { color: var(--orange); font-style: normal; }
+  .home-hero-sub { color: var(--stone-lt); font-size: 1rem; line-height: 1.75; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .hero-stats { display: flex; gap: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--warm-gray); flex-wrap: wrap; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--charcoal); line-height: 1; }
+  .stat-num span { color: var(--orange); }
+  .stat-label { font-size: .72rem; color: var(--stone-lt); letter-spacing: .07em; text-transform: uppercase; margin-top: .3rem; }
+
+  .home-hero-right { height: 100vh; position: relative; background: var(--stone); overflow: hidden; }
+  .hero-img-wrap { width: 100%; height: 100%; background: linear-gradient(155deg,#2E2418 0%,#4A3828 55%,#664E32 100%); display: flex; align-items: center; justify-content: center; }
+  .hero-img-ph { color: rgba(255,255,255,.18); display: flex; flex-direction: column; align-items: center; gap: .6rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .hero-badge-card {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,.93); backdrop-filter: blur(12px);
+    border-radius: var(--radius); padding: 1rem 1.4rem; min-width: 270px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.18);
+  }
+  .hbc-tag { font-size: .68rem; color: var(--orange); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .25rem; }
+  .hbc-name { font-weight: 600; font-size: .95rem; color: var(--charcoal); margin-bottom: .2rem; }
+  .hbc-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--orange); font-weight: 600; }
+
+  /* ─── SEARCH SECTION ── */
+  .search-section { background: var(--white); padding: 2.5rem 5%; border-bottom: 1px solid var(--warm-gray); }
+  .search-bar { margin: 0 auto; max-width: 960px; }
+
+  /* ─── HOW IT WORKS ── */
+  .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .step-card {
+    padding: 1.75rem; border-radius: 16px; border: 1px solid var(--warm-gray);
+    background: var(--cream); transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .step-card:hover { border-color: var(--orange); box-shadow: 0 6px 24px rgba(245,130,58,.1); }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--orange-lt); line-height: 1; margin-bottom: .6rem; }
+  .step-card:hover .step-num { color: var(--orange); opacity: .4; }
+  .step-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--orange-lt); display: flex; align-items: center; justify-content: center; color: var(--orange); margin-bottom: .9rem; }
+  .step-title { font-size: 1rem; font-weight: 600; color: var(--charcoal); margin-bottom: .4rem; }
+  .step-desc { font-size: .85rem; color: var(--stone-lt); line-height: 1.65; }
+
+  /* ─── CTA BAND ── */
+  .cta-band { background: var(--orange); padding: 4rem 5%; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .cta-band h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: #fff; }
+  .cta-band p { color: rgba(255,255,255,.8); font-size: .9rem; margin-top: .5rem; }
+
+  @media (max-width: 900px) {
+    .home-hero { grid-template-columns: 1fr; }
+    .home-hero-right { height: 45vh; }
+    .home-hero-left { padding: 4rem 5% 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="home-hero">
+  <div class="home-hero-left">
+    <div class="home-hero-badge">🏡 Nigeria's Real Estate Platform</div>
+    <h1 class="display-font">Find Your <em>Perfect</em><br>Home in Nigeria</h1>
+    <p class="home-hero-sub">Browse duplexes, mansions, bungalows, flats, self-contains, and more across Lagos, Abuja and every state in between.</p>
+    <div class="hero-actions">
+      <a href="properties.html" class="btn btn-primary btn-lg">Browse Properties</a>
+      <a href="contact.html" class="btn btn-outline btn-lg">Talk to an Agent</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Properties Listed</div></div>
+      <div><div class="stat-num">98<span>%</span></div><div class="stat-label">Satisfied Clients</div></div>
+      <div><div class="stat-num">3<span>+</span></div><div class="stat-label">Cities Covered</div></div>
+    </div>
+  </div>
+  <div class="home-hero-right">
+    <div class="hero-img-wrap">
+      <!-- REPLACE with your hero image: <img src="images/hero.jpg" alt="Luxury Nigerian home"> -->
+      <div class="hero-img-ph">
+        
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <img src="images/hero.jpg" alt="Beautiful Nigerian home" id="heroImg">
+         
+      </div>
+    </div>
+    <div class="hero-badge-card">
+      <div class="hbc-tag">Featured Listing</div>
+      <div class="hbc-name">Cedarwood Heights Duplex — Lekki</div>
+      <div class="hbc-price">₦68,000,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-section">
+  <div class="search-bar">
+    <div style="text-align:center;margin-bottom:1.25rem">
+      <div class="section-eyebrow">Search Properties</div>
+      <p style="font-size:.9rem;color:var(--stone-lt)">Filter by location, type, and budget to find your match</p>
+    </div>
+    <br>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;align-items:end" id="homeSearchBar">
+      <div class="search-field">
+        <label>Location</label>
+        <input type="text" id="hs-loc" placeholder="Lagos, Abuja, Ondo…">
+      </div>
+      <div class="search-field">
+        <label>Property Type</label>
+        <select id="hs-type">
+          <option value="">All Types</option>
+          <option value="duplex">Duplex</option>
+          <option value="mansion">Mansion</option>
+          <option value="bungalow">Bungalow</option>
+          <option value="flat">Flat</option>
+          <option value="self-contain">Self-Contain</option>
+          <option value="room-parlour">Room & Parlour</option>
+          <option value="hostel">Student Hostel</option>
+          <option value="terrace">Terrace</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Budget (Max)</label>
+        <select id="hs-budget">
+          <option value="">Any Budget</option>
+          <option value="500000">₦500,000</option>
+          <option value="1000000">₦1,000,000</option>
+          <option value="5000000">₦5,000,000</option>
+          <option value="30000000">₦30,000,000</option>
+          <option value="100000000">₦100,000,000</option>
+          <option value="500000000">₦500,000,000+</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="doSearch()" style="height:42px;white-space:nowrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED PROPERTIES -->
+<section class="section section-cream">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem" class="fade-in">
+    <div>
+      <div class="section-eyebrow">Handpicked For You</div>
+      <h2 class="section-title">Featured Properties</h2>
+      <p class="section-sub">Our agents' top picks right now — across Lagos and Abuja.</p>
+    </div>
+    <a href="properties.html" class="btn btn-ghost btn-lg">View All →</a>
+  </div>
+  <div class="prop-grid" id="featuredGrid"></div>
+</section>
+
+<!-- ALL TYPES -->
+<section class="section section-white">
+  <div class="fade-in" style="text-align:center;margin-bottom:3rem">
+    <div class="section-eyebrow">Browse by Category</div>
+    <h2 class="section-title">Every Type of Home</h2>
+    <p class="section-sub" style="margin:0 auto">From student hostels to grand mansions — we list every kind of property across Nigeria.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem" id="typeGrid"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-cream">
+  <div class="fade-in" style="max-width:600px;margin-bottom:0">
+    <div class="section-eyebrow">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">From your first search to collecting your keys — four easy steps.</p>
+  </div>
+  <div class="step-grid">
+    <div class="step-card fade-in">
+      <div class="step-num">01</div>
+      <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+      <div class="step-title">Search & Filter</div>
+      <div class="step-desc">Use our search tool to filter properties by location, type, budget, and status. Find exactly what fits your needs.</div>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">02</div>
+      <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div class="step-title">View Details</div>
+      <div class="step-desc">Browse multiple photos, read full descriptions, check amenities, and see the property's location on a map.</div>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">03</div>
+      <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.53 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.44 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.1a16 16 0 006 6l.61-.61a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.92z"/></svg></div>
+      <div class="step-title">Make Enquiry</div>
+      <div class="step-desc">Click "Make Enquiry" on any listing. Your message goes directly to our agent and is also emailed to us.</div>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">04</div>
+      <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M9 11l3 3L22 4"/></svg></div>
+      <div class="step-title">Inspect & Close</div>
+      <div class="step-desc">Schedule a viewing, complete verification with our legal team, and get the keys to your new home.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-white">
+  <div class="fade-in" style="text-align:center;margin-bottom:3rem">
+    <div class="section-eyebrow">Client Stories</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+    <div class="testi-card fade-in">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">The enquiry form worked seamlessly. I sent a message on a Sunday evening and got a WhatsApp reply first thing Monday. We closed on the duplex in 5 weeks.</div>
+      <div class="testi-person"><div class="testi-avatar">OA</div><div><div class="testi-name">Oluwaseun Adeyemi</div><div class="testi-sub">Bought in Lekki Phase 1</div></div></div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">As a student I was worried about finding a clean hostel near UNILAG. HouseConnect NG had exactly what I needed and the agent was very helpful throughout.</div>
+      <div class="testi-person"><div class="testi-avatar">CN</div><div><div class="testi-name">Chisom Nwafor</div><div class="testi-sub">Renting near UNILAG, Yaba</div></div></div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">I bought my family home in Abuja fully remotely while still in the UK. The photos, map view, and detailed listing gave me all the confidence I needed before flying back to close.</div>
+      <div class="testi-person"><div class="testi-avatar">TI</div><div><div class="testi-name">Taiwo Ibidapo</div><div class="testi-sub">Purchased in Okitipupa, Ondo</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band fade-in">
+  <div>
+    <h2>Ready to find your next home?</h2>
+    <p>Talk to a real agent today — no bots, no runaround.</p>
+  </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="properties.html" class="btn btn-white btn-lg">Browse Properties</a>
+    <a href="https://wa.me/2347030311249?text=Hello!%20I'm%20looking%20for%20a%20property." target="_blank" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,.5);color:#fff">WhatsApp Us</a>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+  // Featured grid
+  const featured = PROPERTIES.filter(p => p.featured);
+  document.getElementById('featuredGrid').innerHTML = featured.map(p => propCardHTML(p)).join('');
+
+  // Type category tiles
+  const types = [
+    { slug:'duplex', label:'Duplex', icon:'🏘' },
+    { slug:'mansion', label:'Mansion', icon:'🏰' },
+    { slug:'bungalow', label:'Bungalow', icon:'🏡' },
+    { slug:'flat', label:'Flat', icon:'🏢' },
+    { slug:'terrace', label:'Terrace', icon:'🏗' },
+    { slug:'self-contain', label:'Self-Contain', icon:'🛏' },
+    { slug:'room-parlour', label:'Room & Parlour', icon:'🛋' },
+    { slug:'hostel', label:'Student Hostel', icon:'🎓' },
+  ];
+  document.getElementById('typeGrid').innerHTML = types.map(t => `
+    <a href="properties.html?type=${t.slug}" class="fade-in" style="
+      background:var(--white);border:1.5px solid var(--warm-gray);border-radius:var(--radius);
+      padding:1.4rem 1rem;text-align:center;text-decoration:none;
+      transition:border-color var(--transition),box-shadow var(--transition);display:block;">
+      <div style="font-size:2rem;margin-bottom:.5rem">${t.icon}</div>
+      <div style="font-size:.875rem;font-weight:600;color:var(--charcoal)">${t.label}</div>
+      <div style="font-size:.72rem;color:var(--stone-lt);margin-top:.2rem">${PROPERTIES.filter(p=>p.type===t.slug).length} listed</div>
+    </a>`).join('');
+
+  // type tile hover
+  document.querySelectorAll('#typeGrid a').forEach(a => {
+    a.addEventListener('mouseenter', () => { a.style.borderColor='var(--orange)'; a.style.boxShadow='0 6px 20px rgba(245,130,58,.1)'; });
+    a.addEventListener('mouseleave', () => { a.style.borderColor='var(--warm-gray)'; a.style.boxShadow=''; });
+  });
+
+  // Search
+  function doSearch() {
+    const loc = document.getElementById('hs-loc').value.trim();
+    const type = document.getElementById('hs-type').value;
+    const budget = document.getElementById('hs-budget').value;
+    const params = new URLSearchParams();
+    if (loc) params.set('loc', loc);
+    if (type) params.set('type', type);
+    if (budget) params.set('budget', budget);
+    location.href = 'properties.html?' + params.toString();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+  setTimeout(initFadeIn, 100);
+</script>
+</body>
+</html>

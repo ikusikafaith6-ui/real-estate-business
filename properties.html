@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties — HouseConnect NG</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .props-layout { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; padding: 2.5rem 5%; align-items: start; }
+  .filter-sidebar {
+    background: var(--white); border: 1px solid var(--warm-gray); border-radius: var(--radius-lg);
+    padding: 1.75rem; position: sticky; top: 88px;
+  }
+  .sidebar-section { margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--warm-gray); }
+  .sidebar-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .sidebar-title { font-size: .72rem; font-weight: 700; color: var(--stone); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .9rem; }
+  .check-label { display: flex; align-items: center; gap: .65rem; font-size: .875rem; color: var(--stone); cursor: pointer; padding: .25rem 0; transition: color var(--transition); }
+  .check-label:hover { color: var(--orange); }
+  .check-label input { accent-color: var(--orange); width: 15px; height: 15px; cursor: pointer; }
+  .count-tag { margin-left: auto; font-size: .7rem; background: var(--warm-gray); color: var(--stone-lt); padding: .1rem .5rem; border-radius: 10px; }
+  .price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .price-inputs input { padding: .55rem .75rem; border: 1.5px solid var(--warm-gray); border-radius: 8px; font-size: .8rem; font-family: 'Inter',sans-serif; outline: none; width: 100%; background: var(--cream); color: var(--charcoal); transition: border-color var(--transition); }
+  .price-inputs input:focus { border-color: var(--orange); }
+
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+  .results-count { font-size: .9rem; color: var(--stone-lt); }
+  .results-count strong { color: var(--charcoal); }
+  .sort-select { padding: .5rem .9rem; border: 1.5px solid var(--warm-gray); border-radius: 8px; font-size: .8rem; font-family: 'Inter',sans-serif; outline: none; cursor: pointer; background: var(--white); transition: border-color var(--transition); }
+  .sort-select:focus { border-color: var(--orange); }
+
+  .no-results {
+    text-align: center; padding: 5rem 1rem; color: var(--stone-lt); grid-column: 1/-1;
+  }
+  .no-results svg { margin: 0 auto 1rem; opacity: .3; }
+  .no-results h3 { font-size: 1.2rem; color: var(--charcoal); margin-bottom: .5rem; }
+
+  @media (max-width: 900px) {
+    .props-layout { grid-template-columns: 1fr; }
+    .filter-sidebar { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-hero">
+  <div class="section-eyebrow">Browse Our Listings</div>
+  <h1>All Properties</h1>
+  <p>Duplexes, bungalows, flats, mansions and more across Nigeria</p>
+</div>
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Properties</span></div>
+
+<div class="props-layout">
+  <!-- FILTER SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+      <div style="font-size:1rem;font-weight:600;color:var(--charcoal)">Filters</div>
+      <button onclick="clearFilters()" style="background:none;border:none;font-size:.75rem;color:var(--orange);cursor:pointer;font-weight:500">Clear All</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Status</div>
+      <label class="check-label"><input type="checkbox" name="status" value="sale" onchange="applyFilters()"> For Sale <span class="count-tag" id="cnt-sale">0</span></label>
+      <label class="check-label"><input type="checkbox" name="status" value="rent" onchange="applyFilters()"> For Rent <span class="count-tag" id="cnt-rent">0</span></label>
+      <label class="check-label"><input type="checkbox" name="status" value="new" onchange="applyFilters()"> New Listing <span class="count-tag" id="cnt-new">0</span></label>
+      <label class="check-label"><input type="checkbox" name="status" value="sold" onchange="applyFilters()"> Sold <span class="count-tag" id="cnt-sold">0</span></label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Property Type</div>
+      <label class="check-label"><input type="checkbox" name="type" value="duplex" onchange="applyFilters()"> Duplex <span class="count-tag" id="cnt-duplex">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="mansion" onchange="applyFilters()"> Mansion <span class="count-tag" id="cnt-mansion">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="bungalow" onchange="applyFilters()"> Bungalow <span class="count-tag" id="cnt-bungalow">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="flat" onchange="applyFilters()"> Flat <span class="count-tag" id="cnt-flat">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="terrace" onchange="applyFilters()"> Terrace <span class="count-tag" id="cnt-terrace">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="self-contain" onchange="applyFilters()"> Self-Contain <span class="count-tag" id="cnt-self-contain">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="room-parlour" onchange="applyFilters()"> Room & Parlour <span class="count-tag" id="cnt-room-parlour">0</span></label>
+      <label class="check-label"><input type="checkbox" name="type" value="hostel" onchange="applyFilters()"> Student Hostel <span class="count-tag" id="cnt-hostel">0</span></label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Price Range</div>
+      <div class="price-inputs">
+        <input type="number" id="priceMin" placeholder="Min ₦" oninput="applyFilters()">
+        <input type="number" id="priceMax" placeholder="Max ₦" oninput="applyFilters()">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Bedrooms</div>
+      <label class="check-label"><input type="checkbox" name="beds" value="1" onchange="applyFilters()"> 1 Bedroom</label>
+      <label class="check-label"><input type="checkbox" name="beds" value="2" onchange="applyFilters()"> 2 Bedrooms</label>
+      <label class="check-label"><input type="checkbox" name="beds" value="3" onchange="applyFilters()"> 3 Bedrooms</label>
+      <label class="check-label"><input type="checkbox" name="beds" value="4" onchange="applyFilters()"> 4 Bedrooms</label>
+      <label class="check-label"><input type="checkbox" name="beds" value="5+" onchange="applyFilters()"> 5+ Bedrooms</label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Search by Location</div>
+      <input type="text" id="locSearch" placeholder="e.g. Lagos, Abuja…" oninput="applyFilters()" style="width:100%;padding:.6rem .9rem;border:1.5px solid var(--warm-gray);border-radius:8px;font-size:.85rem;font-family:Inter,sans-serif;outline:none;background:var(--cream);color:var(--charcoal)">
+    </div>
+
+    <button class="btn btn-primary" onclick="applyFilters()" style="width:100%;justify-content:center">Apply Filters</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <div>
+    <div class="results-header">
+      <div class="results-count">Showing <strong id="resultCount">0</strong> properties</div>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">Default Order</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+    <div class="prop-grid" id="propGrid"></div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+  function updateCounts() {
+    const keys = ['sale','rent','new','sold','duplex','mansion','bungalow','flat','terrace','self-contain','room-parlour','hostel'];
+    keys.forEach(k => {
+      const el = document.getElementById('cnt-' + k);
+      if (el) el.textContent = PROPERTIES.filter(p => p.status === k || p.type === k).length;
+    });
+  }
+
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+  }
+
+  function applyFilters() {
+    const statuses = getChecked('status');
+    const types = getChecked('type');
+    const beds = getChecked('beds');
+    const minP = parseFloat(document.getElementById('priceMin').value) || 0;
+    const maxP = parseFloat(document.getElementById('priceMax').value) || Infinity;
+    const loc = document.getElementById('locSearch').value.trim().toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+
+    let results = PROPERTIES.filter(p => {
+      if (statuses.length && !statuses.includes(p.status)) return false;
+      if (types.length && !types.includes(p.type)) return false;
+      if (beds.length) {
+        const match = beds.some(b => b === '5+' ? p.beds >= 5 : p.beds === parseInt(b));
+        if (!match) return false;
+      }
+      if (p.price < minP || p.price > maxP) return false;
+      if (loc && !p.location.toLowerCase().includes(loc)) return false;
+      return true;
+    });
+
+    if (sort === 'price-asc') results.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') results.sort((a,b) => b.price - a.price);
+    else if (sort === 'newest') results.sort((a,b) => (a.status==='new'?-1:0) - (b.status==='new'?-1:0));
+
+    const grid = document.getElementById('propGrid');
+    document.getElementById('resultCount').textContent = results.length;
+
+    if (results.length === 0) {
+      grid.innerHTML = `<div class="no-results">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <h3>No properties found</h3>
+        <p>Try adjusting your filters or <button onclick="clearFilters()" style="background:none;border:none;color:var(--orange);cursor:pointer;font-weight:600;font-size:1rem">clear all filters</button></p>
+      </div>`;
+    } else {
+      grid.innerHTML = results.map(p => propCardHTML(p)).join('');
+      setTimeout(initFadeIn, 50);
+    }
+  }
+
+  function clearFilters() {
+    document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(c => c.checked = false);
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    document.getElementById('locSearch').value = '';
+    document.getElementById('sortSelect').value = 'default';
+    applyFilters();
+  }
+
+  // Read URL params on load
+  const params = new URLSearchParams(location.search);
+  if (params.get('type')) {
+    const cb = document.querySelector(`input[name="type"][value="${params.get('type')}"]`);
+    if (cb) cb.checked = true;
+  }
+  if (params.get('loc')) {
+    document.getElementById('locSearch').value = params.get('loc');
+  }
+  if (params.get('budget')) {
+    document.getElementById('priceMax').value = params.get('budget');
+  }
+
+  updateCounts();
+  applyFilters();
+</script>
+</body>
+</html>

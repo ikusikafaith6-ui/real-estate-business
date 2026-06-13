@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Details — HouseConnect NG</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 2.5rem; padding: 2.5rem 5%; align-items: start; }
+
+  /* Gallery */
+  .main-img { width: 100%; height: 420px; border-radius: var(--radius-lg); overflow: hidden; background: var(--warm-gray); margin-bottom: .75rem; cursor: pointer; }
+  .main-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .main-img:hover img { transform: scale(1.02); }
+  .main-img-ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--stone-lt); gap: .5rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .thumb-row { display: flex; gap: .65rem; flex-wrap: wrap; }
+  .thumb { width: 90px; height: 70px; border-radius: 8px; overflow: hidden; background: var(--warm-gray); cursor: pointer; border: 2px solid transparent; transition: border-color var(--transition); flex-shrink: 0; }
+  .thumb.active { border-color: var(--orange); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .thumb-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--stone-lt); font-size: .65rem; text-align: center; padding: .25rem; }
+
+  /* Info */
+  .prop-meta-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
+  .prop-detail-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--charcoal); line-height: 1.1; margin-bottom: .5rem; }
+  .prop-detail-loc { display: flex; align-items: center; gap: .4rem; color: var(--stone-lt); font-size: .9rem; margin-bottom: 1.5rem; }
+
+  .spec-row { display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 1.25rem 0; border-top: 1px solid var(--warm-gray); border-bottom: 1px solid var(--warm-gray); margin-bottom: 1.5rem; }
+  .spec-item { display: flex; flex-direction: column; gap: .2rem; }
+  .spec-item .val { font-size: .9rem; font-weight: 600; color: var(--charcoal); }
+  .spec-item .lbl { font-size: .7rem; color: var(--stone-lt); text-transform: uppercase; letter-spacing: .06em; }
+
+  .section-sub-title { font-size: 1rem; font-weight: 600; color: var(--charcoal); margin: 1.5rem 0 .75rem; }
+  .prop-desc { font-size: .9rem; color: var(--stone-lt); line-height: 1.75; }
+  .amenity-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .amenity-tag { background: var(--orange-lt); color: var(--orange-dk); font-size: .78rem; font-weight: 500; padding: .3rem .8rem; border-radius: 20px; display: flex; align-items: center; gap: .35rem; }
+  .amenity-tag::before { content: '✓'; font-weight: 700; }
+
+  /* Sidebar */
+  .detail-sidebar { position: sticky; top: 88px; }
+  .agent-card { background: var(--white); border: 1px solid var(--warm-gray); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.25rem; }
+  .price-big { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: var(--orange); margin-bottom: .25rem; }
+  .price-sub { font-size: .8rem; color: var(--stone-lt); margin-bottom: 1.4rem; }
+  .agent-row { display: flex; align-items: center; gap: .85rem; padding: 1rem 0; border-top: 1px solid var(--warm-gray); margin-bottom: 1.25rem; }
+  .agent-avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--gold-lt); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: .9rem; color: #7A5C1E; flex-shrink: 0; }
+  .agent-name { font-weight: 600; font-size: .9rem; color: var(--charcoal); }
+  .agent-title { font-size: .75rem; color: var(--stone-lt); }
+  .cta-stack { display: flex; flex-direction: column; gap: .65rem; }
+  .map-card { background: var(--white); border: 1px solid var(--warm-gray); border-radius: var(--radius-lg); overflow: hidden; }
+  .map-card-head { padding: 1rem 1.25rem; border-bottom: 1px solid var(--warm-gray); font-weight: 600; font-size: .9rem; color: var(--charcoal); }
+
+  @media (max-width: 900px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-sidebar { position: static; }
+    .main-img { height: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="properties.html">Properties</a><span>/</span><span id="bcName">Property</span></div>
+
+<div class="detail-layout" id="detailLayout">
+  <div id="notFound" style="display:none;text-align:center;padding:5rem 1rem;grid-column:1/-1">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--charcoal);margin-bottom:1rem">Property not found</h2>
+    <p style="color:var(--stone-lt);margin-bottom:1.5rem">This listing may have been removed or the link is incorrect.</p>
+    <a href="properties.html" class="btn btn-primary">Browse All Properties</a>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="if(event.target===this)closeLB()">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLB()">✕</button>
+    <button class="lightbox-nav lb-prev" onclick="lbNav(-1)">‹</button>
+    <div class="lightbox-ph" id="lbPh">Add property images to see them here</div>
+    <div class="lightbox-caption" id="lbCap"></div>
+    <button class="lightbox-nav lb-next" onclick="lbNav(1)">›</button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const pid = parseInt(params.get('id'));
+  const prop = PROPERTIES.find(p => p.id === pid);
+
+  let lbIdx = 0;
+  function openLB(i) { lbIdx=i; renderLB(); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeLB() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; }
+  function lbNav(d) { lbIdx=(lbIdx+d+prop.images.length)%prop.images.length; renderLB(); }
+  function renderLB() { document.getElementById('lbCap').textContent=prop.imgLabels[lbIdx]||''; }
+  function setThumb(i) {
+    document.querySelectorAll('.thumb').forEach((t,j)=>t.classList.toggle('active',j===i));
+    const mp = document.getElementById('mainImg');
+    mp.textContent = ''; // clear placeholder
+    if (prop.images[i]) { const img = document.createElement('img'); img.src=prop.images[i]; img.alt=prop.name; mp.appendChild(img); }
+    else { mp.innerHTML = `<div class="main-img-ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>${prop.imgLabels[i] || 'Add image here'}</span></div>`; }
+  }
+
+  function initials(name) { return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+
+  if (!prop) {
+    document.getElementById('notFound').style.display='block';
+  } else {
+    document.title = prop.name + ' — HouseConnect NG';
+    document.getElementById('bcName').textContent = prop.name;
+
+    const fav = isFav(prop.id);
+    const typeLabels = { duplex:'Duplex', bungalow:'Bungalow', flat:'Flat', terrace:'Terrace', 'self-contain':'Self-Contain', 'room-parlour':'Room & Parlour', hostel:'Student Hostel', mansion:'Mansion' };
+    const statusBadgeMap = { sale:'badge-sale|For Sale', rent:'badge-rent|For Rent', sold:'badge-sold|Sold', new:'badge-new|New Listing' };
+    const [sc, sl] = (statusBadgeMap[prop.status]||'badge-listing|Listed').split('|');
+
+    document.getElementById('detailLayout').innerHTML = `
+      <!-- LEFT -->
+      <div>
+        <div class="main-img" id="mainImg" onclick="openLB(0)">
+          <div class="main-img-ph">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            <span>Add your main property image</span>
+          </div>
+        </div>
+        <div class="thumb-row">
+          ${prop.imgLabels.map((l,i)=>`<div class="thumb ${i===0?'active':''}" onclick="setThumb(${i})" title="${l}">
+            ${prop.images[i]?`<img src="${prop.images[i]}" alt="${l}">`:`<div class="thumb-ph">${l}</div>`}
+          </div>`).join('')}
+        </div>
+
+        <div style="margin-top:2rem">
+          <div class="prop-meta-row">
+            <span class="badge ${sc}">${sl}</span>
+            <span class="badge badge-listing">${typeLabels[prop.type]||prop.type}</span>
+            ${prop.featured?'<span class="badge badge-new">Featured</span>':''}
+          </div>
+          <h1 class="prop-detail-title">${prop.name}</h1>
+          <div class="prop-detail-loc">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${prop.location}
+          </div>
+          <div class="spec-row">
+            <div class="spec-item"><div class="val">${prop.beds}</div><div class="lbl">Bedrooms</div></div>
+            <div class="spec-item"><div class="val">${prop.baths}</div><div class="lbl">Bathrooms</div></div>
+            <div class="spec-item"><div class="val">${prop.area}m²</div><div class="lbl">Floor Area</div></div>
+            <div class="spec-item"><div class="val">${prop.agent.split(' ').slice(-1)[0]}</div><div class="lbl">Agent</div></div>
+          </div>
+
+          <div class="section-sub-title">About This Property</div>
+          <p class="prop-desc">${prop.desc}</p>
+
+          <div class="section-sub-title">Amenities & Features</div>
+          <div class="amenity-grid">
+            ${prop.amenities.map(a=>`<div class="amenity-tag">${a}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="detail-sidebar">
+        <div class="agent-card">
+          <div class="price-big">${prop.priceLabel}</div>
+          <div class="price-sub">${prop.status==='rent'?'Annual rental price':'Asking price — negotiable'}</div>
+          <div class="agent-row">
+            <div class="agent-avatar">${initials(prop.agent)}</div>
+            <div><div class="agent-name">${prop.agent}</div><div class="agent-title">HouseConnect Agent</div></div>
+          </div>
+          <div class="cta-stack">
+            <button class="btn btn-primary" onclick="openEnquiry('${prop.name.replace(/'/g,"\\'")}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Make an Enquiry
+            </button>
+            <a href="https://wa.me/2347030311249?text=Hello!%20I%20am%20interested%20in%20${encodeURIComponent(prop.name)}%20(₦${prop.priceLabel})%20at%20${encodeURIComponent(prop.location)}.%20Please%20contact%20me." target="_blank" class="btn btn-outline" style="justify-content:center;text-decoration:none">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.124 1.527 5.856L0 24l6.293-1.503A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.371l-.36-.214-3.733.891.942-3.638-.234-.374A9.77 9.77 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+              WhatsApp Agent
+            </a>
+            <button id="favBtn" class="btn ${isFav(prop.id)?'btn-outline':'btn-outline'}" onclick="handleDetailFav(${prop.id})" style="justify-content:center;${isFav(prop.id)?'border-color:var(--orange);color:var(--orange)':''}">
+              ${isFav(prop.id)?'♥ Saved':'♡ Save Property'}
+            </button>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-card-head">📍 Location</div>
+          <div class="map-embed">
+            <iframe src="${prop.mapSrc}" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div style="padding:.75rem 1.25rem;font-size:.8rem;color:var(--stone-lt)">${prop.location}</div>
+        </div>
+      </aside>`;
+  }
+
+  function handleDetailFav(id) {
+    const saved = toggleFav(id);
+    const btn = document.getElementById('favBtn');
+    btn.textContent = saved ? '♥ Saved' : '♡ Save Property';
+    btn.style.borderColor = saved ? 'var(--orange)' : '';
+    btn.style.color = saved ? 'var(--orange)' : '';
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+</script>
+</body>
+</html>
