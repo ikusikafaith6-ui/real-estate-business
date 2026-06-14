@@ -69,10 +69,26 @@
     .home-hero { grid-template-columns: 1fr; }
     .home-hero-right { height: 45vh; }
     .home-hero-left { padding: 4rem 5% 2rem; }
-  }
+ 
+}
 </style>
 </head>
 <body>
+  <nav>
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="properties.html">Properties</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="saved.html">Saved Properties</a></li>
+    </ul>
+  </nav>
 
 <!-- HERO -->
 <section class="home-hero">
@@ -93,18 +109,12 @@
   <div class="home-hero-right">
     <div class="hero-img-wrap">
       <!-- REPLACE with your hero image: <img src="images/hero.jpg" alt="Luxury Nigerian home"> -->
-      <div class="hero-img-ph">
-        
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <img src="images/hero.jpg" alt="Beautiful Nigerian home" id="heroImg">
+      <div class="hero-img-wrap">
+    <img src="images/hero.jpg" alt="Beautiful Nigerian home" id="heroImg">
+</div>
          
       </div>
-    </div>
-    <div class="hero-badge-card">
-      <div class="hbc-tag">Featured Listing</div>
-      <div class="hbc-name">Cedarwood Heights Duplex — Lekki</div>
-      <div class="hbc-price">₦68,000,000</div>
-    </div>
+    
   </div>
 </section>
 
@@ -252,6 +262,7 @@
 
 <script src="main.js"></script>
 <script>
+  
   // Featured grid
   const featured = PROPERTIES.filter(p => p.featured);
   document.getElementById('featuredGrid').innerHTML = featured.map(p => propCardHTML(p)).join('');
